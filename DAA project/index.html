@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick sort</title>
+
+  <!--css-->
+  <link rel="stylesheet" href="style.css">
+
+  <!--bootstrap css-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+   rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+   crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+  <h1 class = "text-center mt-3">Quick sort</h1>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">quick sort</a>
+
+  <!--toggele button-->
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="navbar-Nav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!--Navbar items-->
+   <div class="collapse navbar-collapse" id="navbar-nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!--Home with icon-->
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#"></a></li>
+        <li><a class="dropdown-item" href="#"></a></li>
+        <li><a class="dropdown-item" href="#"></a></li>
+      </ul>
+      <form class ="d-flex" action="action.php">
+        <input type="search" class ="form-control me-2" placeholder="search..." id="search">
+        <button type="submit">Search</button>
+      </form>
+  </div>
+</nav>
+<!-- Description-->
+    <div class="container mt-4">  
+      <div class ="decription">
+          Quick Sort is a fast and efficient sorting algorithm based on the Divide and Conquer technique.
+          It selects a pivot element from the array and partitions the remaining elements into two sub-arrays:
+          one containing elements smaller than the pivot and the other containing elements greater than the pivot.
+          These sub-arrays are then sorted recursively, resulting in a fully sorted array.
+      </div>
+    </div>
+    <!-- Input field for array elements-->
+    <input type ="bar" class="form-control mt-3" placeholder="Enter array elements separated by commas" id="arrayInput">
+    <h4>Sorted Array:</h4>
+      <p id="sortedArray"></p>
+    <script>
+      // recursive quicksort that returns a new sorted array
+      function quickSortArray(array) {
+        if (!Array.isArray(array)) return [];
+        if (array.length <= 1) return array;
+        const pivot = array[array.length - 1];
+        const left = [];
+        const right = [];
+        for (let i = 0; i < array.length - 1; i++) {
+          if (array[i] < pivot) {
+            left.push(array[i]);
+          } else {
+            right.push(array[i]);
+          }
+        }
+        return [...quickSortArray(left), pivot, ...quickSortArray(right)];
+      }
+
+      // handler invoked by the Quick Sort button: reads input, validates, sorts and displays
+      function quickSort() {
+        const input = document.getElementById('arrayInput').value.trim();
+        if (input === '') {
+          document.getElementById('sortedArray').innerText = '';
+          return;
+        }
+        const array = input.split(',').map(s => s.trim()).map(Number);
+        if (array.some(n => Number.isNaN(n))) {
+          alert("Please enter valid numbers separated by commas.");
+          return;
+        }
+        const sortedArray = quickSortArray(array);
+        document.getElementById('sortedArray').innerText = sortedArray.join(', ');
+      }
+    </script>
+    <button class="btn btn-success mt-3" onclick="quickSort()">Quick Sort</button>
+    <div class="mt-3">
+    <!-- Button to know more-->
+   <input type="button" class="btn btn-primary mt-3" value="Click here to know more about Quick sort"
+   onclick="window.location.href='https://en.wikipedia.org/wiki/Quicksort'">
+<!--bootstrap js-->  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>

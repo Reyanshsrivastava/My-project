@@ -1,0 +1,21 @@
+.my-elements::before { 
+    content: "Before["10, 7, 8, 9, 1, 5, 6, 2, 3, 4"]\A pivot\ index:\ 9\A After["1, 2, 3, 4, 5, 6, 7, 8, 9, 10"]";
+    white-space: pre;
+    display: block;
+    font-weight: bold;
+}
+.my-elements {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 20px;
+    color:#27ae60
+}
+.my-elements::after {
+    content: "\A Time\ Complexity:\ O(n\ log\ n)\ in\ average\ and\ worst\ cases.\A Space\ Complexity:\ O(log\ n)\ due\ to\ recursive\ stack\ space.";
+    white-space: pre;
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 16px;
+    color:#2980b9
+}
